@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandra Reparos em Geral</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c9796a;
+    --rose-light: #f5ede9;
+    --rose-dark: #8c4a3c;
+    --gold: #c4a263;
+    --gold-light: #f7f0e6;
+    --dark: #1a1a1a;
+    --gray: #6b6b6b;
+    --light: #faf8f6;
+    --white: #ffffff;
+    --border: #e8e0d8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250, 248, 246, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--rose); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray);
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--rose-dark) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 3rem;
+  }
+
+  .hero-content { flex: 1; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: var(--rose-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--rose); }
+
+  .hero-desc { font-size: 1.1rem; color: var(--gray); max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--rose);
+    color: var(--white);
+    padding: 0.85rem 1.75rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.85rem 1.25rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--rose); color: var(--rose); }
+
+  .hero-visual { flex: 1; max-width: 480px; position: relative; }
+
+  .hero-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .hero-gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--border);
+    position: relative;
+  }
+
+  .hero-gallery-item:first-child { grid-column: 1; grid-row: 1 / 3; }
+
+  .hero-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .badge-floating {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    border-radius: 50px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+
+  .stats-strip { background: var(--dark); padding: 2rem; }
+  .stats-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-around; gap: 2rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.25rem; font-weight: 700; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.8rem; color: #aaa; letter-spacing: 0.05em; text-transform: uppercase; }
+  
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); margin-bottom: 1rem; }
+  .section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 700; color: var(--dark); margin-bottom: 1rem; }
+  .section-desc { font-size: 1rem; color: var(--gray); max-width: 520px; margin: 0 auto; }
+  
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .service-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem 1.5rem; transition: box-shadow 0.2s; text-align: center; }
+  .service-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .service-icon { width: 48px; height: 48px; background: var(--rose-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 1.4rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.875rem; color: var(--gray); margin-bottom: 10px; }
+
+  .btn-add { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose); padding: 6px 15px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+  .btn-add:hover { background: var(--rose); color: white; }
+
+  #carrinho-flutuante { position: fixed; bottom: 20px; right: 20px; background: white; padding: 1.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 1000; width: 280px; display: none; }
+  .carrinho-item { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; border-bottom: 1px solid #f0f0f0; padding-bottom: 4px; }
+  .btn-finalizar { display: block; width: 100%; background: #25D366; color: white; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+
+  .gallery-section { background: var(--white); padding: 5rem 2rem; }
+  .gallery-inner { max-width: 1100px; margin: 0 auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .gallery-item { border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: var(--light); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .about-section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; display: flex; gap: 4rem; align-items: center; flex-wrap: wrap; }
+  .about-content { flex: 1; min-width: 280px; }
+  .about-visual { flex: 1; min-width: 280px; max-width: 400px; }
+  .about-card { background: var(--rose-light); border-radius: 24px; padding: 2.5rem; text-align: center; }
+  .about-avatar { width: 90px; height: 90px; background: var(--rose); border-radius: 50%; margin: 0 auto 1.25rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); }
+  
+  .contact-section { background: var(--dark); padding: 5rem 2rem; }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-inner h2 { color: var(--white); font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 3rem; }
+  .contact-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 1.75rem 2rem; text-decoration: none; color: white; display: inline-flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .contact-card-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #25D366; }
+  
+  footer { background: #111; padding: 1.75rem 2rem; text-align: center; font-size: 0.8rem; color: #555; }
+
+  /* Media Queries */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding-top: 5rem; }
+    .about-section { flex-direction: column; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .hero { padding: 4rem 1rem 2rem; gap: 1.5rem; text-align: center; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-gallery { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-gallery-item:first-child { grid-row: auto; }
+    
+    /* Grade da galeria forçada em 2 colunas no celular */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.5rem !important; }
+    
+    .section { padding: 3rem 1rem; }
+    .section h2 { font-size: 1.8rem; }
+    .stats-inner { gap: 1.5rem; }
+    .about-section { padding: 3rem 1rem; gap: 2rem; }
+    #carrinho-flutuante { width: 90%; right: 5%; bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Alexandra <span>Reparos</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<section id="inicio">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">✂ Costura Profissional</span>
+      <h1>Reparos com<br><em>cuidado</em> e<br>precisão</h1>
+      <p class="hero-desc">Barra de calça, ajustes, costuras e reparos em geral. Cada peça tratada com atenção ao detalhe — rápido, caprichado e no preço justo.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5541985064406" target="_blank" class="btn-primary">💬 Falar no WhatsApp</a>
+        <a href="#servicos" class="btn-secondary">Ver serviços →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-gallery">
+        <div class="hero-gallery-item" style="grid-row: 1 / 3;">
+            <img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/maquina.png?updatedAt=1781100414297" alt="Costura">
+        </div>
+        <div class="hero-gallery-item">
+            <img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/linhas.png?updatedAt=1781100417900" alt="Linhas">
+        </div>
+        <div class="hero-gallery-item" style="position:relative;">
+            <img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/tecido.png?updatedAt=1781100416343" alt="Tecido">
+            <div class="badge-floating">Alexandra ✂</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num">+500</span><span class="stat-label">Peças reparadas</span></div>
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Anos de experiência</span></div>
+    <div class="stat"><span class="stat-num">24h</span><span class="stat-label">Entrega expressa</span></div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">O que fazemos</span>
+      <h2>Serviços de costura<br>com acabamento impecável</h2>
+      <p class="section-desc">Toque em "+ Adicionar" para solicitar múltiplos ajustes no seu orçamento.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">👖</div><h3>Barra de Calça</h3><p>Barra dobrada ou invisível.</p><button class="btn-add" onclick="adicionar('Barra de Calça')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">✂️</div><h3>Ajuste de Cintura</h3><p>Afina ou alarga calças e saias.</p><button class="btn-add" onclick="adicionar('Ajuste de Cintura')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">👗</div><h3>Ajuste de Comprimento</h3><p>Vestidos e camisas sob medida.</p><button class="btn-add" onclick="adicionar('Ajuste de Comprimento')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">🧵</div><h3>Conserto de Zíper</h3><p>Troca e reparo rápido.</p><button class="btn-add" onclick="adicionar('Conserto de Zíper')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">🔲</div><h3>Costura de Rasgos</h3><p>Reparo de desgaste perfeito.</p><button class="btn-add" onclick="adicionar('Costura de Rasgos')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">⬆️</div><h3>Ajuste Geral</h3><p>Medidas precisas.</p><button class="btn-add" onclick="adicionar('Ajuste Geral de Roupa')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">🧥</div><h3>Reforma</h3><p>Modernize suas peças.</p><button class="btn-add" onclick="adicionar('Reforma de Roupas')">+ Adicionar</button></div>
+      <div class="service-card"><div class="service-icon">🔵</div><h3>Botões</h3><p>Troca e fixação.</p><button class="btn-add" onclick="adicionar('Troca de Botões')">+ Adicionar</button></div>
+    </div>
+  </div>
+</section>
+
+<div id="carrinho-flutuante">
+  <h4>Seu Orçamento</h4>
+  <div id="lista-carrinho" style="margin: 10px 0;"></div>
+  <a href="#" id="link-whatsapp" class="btn-finalizar" target="_blank">Finalizar via WhatsApp</a>
+</div>
+
+<section id="galeria" class="gallery-section">
+  <div class="gallery-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Nosso trabalho</span>
+      <h2>Galeria  &  Arte</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/barra%20social.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/zirp.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/barra.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/ajuste%20de%20cintura.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/ziper.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/zipers.png"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/camisa%20rasgo.png?updatedAt=1781098277645"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/rasgo.png?updatedAt=1781098274525"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/boneca.png?updatedAt=1781098274268"></div>
+      <div class="gallery-item"><img src="https://ik.imagekit.io/fjyc4dmh4/alexandra/botao.png"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="about-section">
+  <div class="about-content">
+    <h2>Paixão por costura</h2>
+    <p>A Alexandra Reparos em Geral nasceu do amor pelo artesanato. Cada peça é tratada com cuidado.</p>
+    <a href="https://wa.me/5541985064406" target="_blank" class="btn-primary">💬 Solicitar orçamento</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <div class="about-avatar">A</div>
+      <h3>Alexandra</h3>
+      <p class="role">Costureira & Fundadora</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact-section">
+  <div class="contact-inner">
+    <h2>Entre em contato</h2>
+    <div class="contact-cards">
+      <a href="https://wa.me/5541985064406" target="_blank" class="contact-card">
+        <div class="contact-card-icon whats"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <span class="contact-card-label">WhatsApp</span>
+        <span class="contact-card-value">(41) 98506-4406</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Alexandra Reparos em Geral</p>
+</footer>
+
+<script>
+  let listaItens = [];
+  const containerCarrinho = document.getElementById('carrinho-flutuante');
+  const listaHtml = document.getElementById('lista-carrinho');
+  const linkWhats = document.getElementById('link-whatsapp');
+
+  function adicionar(servico) {
+    listaItens.push(servico);
+    containerCarrinho.style.display = 'block';
+    renderizarCarrinho();
+  }
+
+  function remover(index) {
+    listaItens.splice(index, 1);
+    if(listaItens.length === 0) containerCarrinho.style.display = 'none';
+    renderizarCarrinho();
+  }
+
+  function renderizarCarrinho() {
+    listaHtml.innerHTML = '';
+    listaItens.forEach((item, index) => {
+      listaHtml.innerHTML += `<div class="carrinho-item">${item} <span style="cursor:pointer; color:red" onclick="remover(${index})">✕</span></div>`;
+    });
+    const msg = encodeURIComponent("Olá, gostaria de um orçamento para: " + listaItens.join(', '));
+    linkWhats.href = "https://wa.me/5541985064406?text=" + msg;
+  }
+</script>
+</body>
+</html>
